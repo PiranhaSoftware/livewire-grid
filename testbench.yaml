@@ -1,0 +1,19 @@
+providers:
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+workbench:
+  start: /
+  install: false
+  health: false
+  discovers:
+    web: true
+    config: true
+    commands: false
+    components: false
+    factories: false
+    views: false
+  build: []
+  assets: []
+  sync:
+    - from: .env
+      to: .env

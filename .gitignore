@@ -1,0 +1,11 @@
+node_modules
+vendor
+package-lock.json
+composer.lock
+build
+coverage
+docs/.vitepress/dist
+docs/.vitepress/cache
+.phpactor.json
+laradumps.yaml
+.env

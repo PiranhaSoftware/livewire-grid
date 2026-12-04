@@ -1,0 +1,95 @@
+{
+  "name": "piranha-software/livewire-grid",
+  "description": "PiranhaGrid - The small, but powerful, data grid package for Laravel Livewire",
+  "license": "MIT",
+  "keywords": [
+    "PiranhaSoftware",
+    "datatable",
+    "datagrid",
+    "table",
+    "grid",
+    "livewire",
+    "laravel"
+  ],
+  "authors": [
+    {
+      "name": "George Palmer",
+      "email": "george@piranha.email",
+      "role": "Developer"
+    }
+  ],
+  "homepage": "https://grid.piranha.software",
+  "require": {
+    "php": "^8.5",
+    "livewire/livewire": "^4.4.0",
+    "spatie/laravel-package-tools": "^1.19.0"
+  },
+  "require-dev": {
+    "carthage-software/mago": "^1.44.0",
+    "livewire/flux": "^2.22",
+    "orchestra/testbench": "^11.0",
+    "pestphp/pest": "^4.0",
+    "pestphp/pest-plugin-laravel": "^4.0",
+    "phpstan/extension-installer": "^1.4",
+    "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/phpstan-phpunit": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Piranha\\Grid\\": "src"
+    },
+    "files": [
+      "src/helpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Piranha\\Grid\\Tests\\": "tests",
+      "Workbench\\App\\": "workbench/app"
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "@clear",
+      "@prepare",
+      "@php ./vendor/bin/testbench package:discover --ansi"
+    ],
+    "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
+    "prepare": "@php vendor/bin/testbench package:discover --ansi",
+    "build": "@php vendor/bin/testbench workbench:build --ansi",
+    "serve": [
+      "@build",
+      "@php vendor/bin/testbench serve"
+    ],
+    "fmt": "mago fmt",
+    "analyze": "mago analyze",
+    "lint:fix": "mago lint --fix --format-after-fix",
+    "lint": "mago lint",
+    "test": [
+      "@php vendor/bin/pest"
+    ],
+    "qa": [
+      "composer fmt",
+      "composer analyze",
+      "composer test",
+      "composer lint:fix",
+      "composer lint",
+      "npm run fmt"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "phpstan/extension-installer": true,
+      "pestphp/pest-plugin": true
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Piranha\\Grid\\Providers\\PiranhaGridServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable"
+}

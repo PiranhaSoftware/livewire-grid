@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/docs export-ignore
+/tests export-ignore
+/workbench export-ignore
+.phpactor.json export-ignore
+.prettierrc export-ignore
+eslint.config.js export-ignore
+mago.toml export-ignore
+phpunit.xml export-ignore
+testbench.yaml export-ignore

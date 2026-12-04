@@ -1,0 +1,176 @@
+:root {
+  --brand-deep: #231e5f;
+  --brand-deeper: #0f0d43;
+  --brand-deepest: #0a092e;
+
+  --brand-blue-50: #e8f5ff;
+  --brand-blue-100: #d5ebff;
+  --brand-blue-200: #b3d9ff;
+  --brand-blue-300: #85bdff;
+  --brand-blue-400: #5592ff;
+  --brand-blue-500: #2f68ff;
+  --brand-blue-600: #0b37ff;
+  --brand-blue-700: #022eff;
+  --brand-blue-800: #062bcd;
+  --brand-blue-900: #0f2da0;
+  --brand-blue-950: #0c2078;
+
+  --brand-orange-50: #fff6ed;
+  --brand-orange-100: #ffead4;
+  --brand-orange-200: #ffd0a8;
+  --brand-orange-300: #ffaf70;
+  --brand-orange-400: #ff8137;
+  --brand-orange-500: #ff6b22;
+  --brand-orange-600: #f04306;
+  --brand-orange-700: #c73007;
+  --brand-orange-800: #9e270e;
+  --brand-orange-900: #7f230f;
+  --brand-orange-950: #450e05;
+
+  --brand-sky-50: #f1f9fe;
+  --brand-sky-100: #e2f2fc;
+  --brand-sky-200: #bfe3f8;
+  --brand-sky-300: #87cdf2;
+  --brand-sky-400: #53b9ea;
+  --brand-sky-500: #209bd7;
+  --brand-sky-600: #127cb7;
+  --brand-sky-700: #106394;
+  --brand-sky-800: #11547b;
+  --brand-sky-900: #144766;
+  --brand-sky-950: #0d2d44;
+}
+
+:root {
+  --vp-c-brand-1: var(--brand-orange-700);
+  --vp-c-brand-2: var(--brand-orange-600);
+  --vp-c-brand-3: var(--brand-blue-500);
+  --vp-c-brand-soft: rgb(47 104 255 / 0.14);
+
+  --vp-c-text-1: var(--brand-deeper);
+  --vp-c-text-2: var(--brand-deep);
+
+  --vp-button-brand-deepest: var(--brand-blue-600);
+  --vp-button-brand-hover-bg: var(--brand-blue-700);
+  --vp-button-brand-active-bg: var(--brand-blue-800);
+  --vp-button-brand-text: #fff;
+  --vp-button-brand-hover-text: #fff;
+  --vp-button-brand-active-text: #fff;
+
+  --vp-c-warning-1: var(--brand-orange-700);
+  --vp-c-warning-2: var(--brand-orange-600);
+  --vp-c-warning-3: var(--brand-orange-500);
+  --vp-c-warning-soft: rgb(255 107 34 / 0.14);
+}
+
+.dark {
+  --vp-c-bg: var(--brand-deeper);
+  --vp-c-bg-alt: var(--brand-deepest);
+  --vp-c-bg-elv: var(--brand-deep);
+  --vp-c-bg-soft: color-mix(
+    in srgb,
+    var(--brand-deep) 40%,
+    var(--brand-deeper)
+  );
+
+  --vp-c-brand-1: var(--brand-orange-600);
+  --vp-c-brand-2: var(--brand-orange-500);
+  --vp-c-brand-3: var(--brand-blue-500);
+  --vp-c-brand-soft: rgb(85 146 255 / 0.18);
+
+  --vp-c-text-1: #fff;
+  --vp-c-text-2: var(--brand-blue-50);
+
+  --vp-c-border: color-mix(in srgb, var(--brand-sky-500) 40%, transparent);
+  --vp-c-divider: color-mix(in srgb, var(--brand-sky-500) 40%, transparent);
+  --vp-c-gutter: color-mix(in srgb, var(--brand-sky-500) 40%, transparent);
+
+  --vp-nav-bg-color: var(--brand-deeper);
+  --vp-sidebar-bg-color: rgb(12, 32, 120);
+
+  --vp-button-brand-bg: var(--brand-orange-600);
+  --vp-button-brand-hover-bg: var(--brand-orange-700);
+  --vp-button-brand-active-bg: var(--brand-orange-800);
+  --vp-button-brand-text: #fff;
+  --vp-button-brand-hover-text: #fff;
+  --vp-button-brand-active-text: #fff;
+
+  --vp-button-alt-bg: color-mix(in srgb, #000 15%, var(--brand-deep));
+  --vp-button-alt-hover-bg: var(--brand-deep);
+  --vp-button-alt-active-bg: var(--brand-deep);
+  --vp-button-alt-text: #fff;
+  --vp-button-alt-hover-text: #fff;
+  --vp-button-alt-active-text: #fff;
+
+  --vp-c-warning-1: var(--brand-orange-300);
+  --vp-c-warning-2: var(--brand-orange-400);
+  --vp-c-warning-3: var(--brand-orange-500);
+  --vp-c-warning-soft: rgb(255 129 55 / 0.16);
+}
+
+.VPNavBarTitle .logo {
+  height: 32px;
+  width: auto;
+}
+
+html:has(.VPContent.is-home) .VPNavBarTitle,
+html:has(.VPContent.home-page) .VPNavBarTitle,
+.home-page .VPNavBarTitle {
+  display: none;
+}
+
+.VPHero .main {
+  margin-bottom: 4rem;
+}
+
+.VPHero .name {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 170 / 38;
+  margin-bottom: 1.5rem !important;
+  background: url("/logo-light.svg") no-repeat left center / contain;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  overflow: hidden;
+  font-size: 0;
+}
+
+.dark .VPHero .name {
+  background-image: url("/logo.svg");
+}
+
+@media (min-width: 960px) {
+  .VPHero .name {
+    margin-left: 0;
+  }
+}
+
+.VPNav,
+.VPLocalNav {
+  --vp-c-gutter: transparent;
+}
+.VPNavBar .divider {
+  display: none;
+}
+
+.dark body {
+  background: rgb(15, 13, 67);
+  background: radial-gradient(
+    circle at 100%,
+    rgba(25, 22, 69, 1) 0%,
+    rgba(15, 13, 67, 1) 50%
+  );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+.dark .VPSidebar {
+  background: rgb(12, 32, 120);
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 32, 120, 1) 64px,
+    rgba(21, 18, 82, 0.85) 57%,
+    rgba(19, 18, 52, 1) 100%
+  );
+}
