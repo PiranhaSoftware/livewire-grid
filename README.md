@@ -5,7 +5,7 @@
 
 ![Static Badge](https://img.shields.io/badge/tests-passing-green)
 ![GitHub License](https://img.shields.io/github/license/PiranhaSoftware/livewire-grid)
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/PiranhaSoftware/livewire-grid)](https://packagist.org/packages/piranha-software/livewire-grid)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/piranha-software/livewire-grid)](https://packagist.org/packages/piranha-software/livewire-grid)
 ![Packagist Dependency Version](https://img.shields.io/packagist/dependency-v/piranha-software/livewire-grid/php)
 ![Packagist Dependency Version](https://img.shields.io/packagist/dependency-v/piranha-software/livewire-grid/livewire%2Flivewire?label=livewire)
 [![Static Badge](https://img.shields.io/badge/PiranhaSoftware-ff4b0f)](https://grid.piranha.software)
