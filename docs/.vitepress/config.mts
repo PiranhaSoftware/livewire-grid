@@ -28,10 +28,11 @@ export default defineVersionedConfig({
   ],
   versionsConfig: {
     current: "master",
-    latest: "v1.0",
+    latest: "v1.1",
     sources: "src",
     archive: "archive",
     versions: {
+      "v1.1": { label: "v1.1" },
       "v1.0": { label: "v1.0" },
     },
     versionSwitcher: false,
