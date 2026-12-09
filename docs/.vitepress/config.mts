@@ -41,7 +41,7 @@ export default defineVersionedConfig({
     siteTitle: false,
     footer: {
       message:
-        'Released under the <a href="https://github.com/PiranhaSoftware/livewire-grid/blob/main/LICENSE.md">MIT License</a>.',
+        'Released under the <a href="https://github.com/PiranhaSoftware/livewire-grid/blob/master/LICENSE.md">MIT License</a>.',
       copyright: `Copyright © 2024-${new Date().getFullYear()} George Palmer`,
     },
     socialLinks: [

@@ -18,7 +18,7 @@ PiranhaGrid follows semantic versioning, so breaking changes are easily
 discernible from the version number.
 
 You can also check the
-[CHANGELOG.md](https://github.com/PiranhaSoftware/livewire-grid/blob/main/CHANGELOG.md)
+[CHANGELOG.md](https://github.com/PiranhaSoftware/livewire-grid/blob/master/CHANGELOG.md)
 for detailed descriptions of breaking changes and new features.
 
 ### Published Themes
