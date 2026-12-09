@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\Str;
 use Piranha\Grid\Models\Column;
+use Piranha\Grid\Support\GridToasts;
 
 use function array_keys;
 use function array_map;
@@ -48,6 +49,12 @@ trait ValidatesGridState
      * @var list<Closure>
      */
     private array $_recoverableGridErrorCallback = [];
+
+    /**
+     * @param string $event
+     * @param mixed ...$params
+     */
+    abstract public function dispatch($event, ...$params);
 
     /**
      * @return MessageBag
@@ -159,6 +166,8 @@ trait ValidatesGridState
         $grid = $errors->toArray();
 
         $this->setErrorBag(new MessageBag([...$this->errorsOutsideGrid($current), ...$grid]));
+
+        $this->toastGridErrors($current, $grid);
     }
 
     /**
@@ -205,5 +214,37 @@ trait ValidatesGridState
         )));
 
         return $this->_gridPropertiesCache;
+    }
+
+    /**
+     * Toast newly raised grid errors when piranha toast in installed.
+     *
+     * @internal
+     *
+     * @param array<string, list<string>> $current
+     * @param array<string, list<string>> $grid
+     */
+    private function toastGridErrors(array $current, array $grid): void
+    {
+        if ($grid === [] || !GridToasts::enabled()) {
+            return;
+        }
+
+        $toasted = false;
+
+        foreach ($grid as $key => $messages) {
+            foreach ($messages as $message) {
+                if (in_array($message, $current[$key] ?? [], strict: true)) {
+                    continue;
+                }
+
+                toast()->error($message);
+                $toasted = true;
+            }
+        }
+
+        if ($toasted) {
+            $this->dispatch('piranha-toast', toasts: toast()->rack()->pull());
+        }
     }
 }

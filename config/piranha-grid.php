@@ -99,5 +99,21 @@ return [
     'additional_themes' => [
         // 'my-theme' => resource_path('views/piranha-grid/my-theme'),
     ],
+
+    /*
+     |--------------------------------------------------------------------------
+     | Toast Validation Errors
+     |--------------------------------------------------------------------------
+     |
+     | When piranha-software/laravel-toast is installed, grid validation errors
+     | (e.g. invalid filter values) are shown as toasts. Set to false to turn
+     | this off. Has no effect if the package is not installed.
+     |
+     */
+
+    'toast_errors' => true,
+
+    // hide the inline error messages when toasts are enabled
+    'toast_hides_errors' => false,
 ];
 

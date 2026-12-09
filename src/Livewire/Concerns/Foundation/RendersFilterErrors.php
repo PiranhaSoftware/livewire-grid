@@ -7,6 +7,7 @@ namespace Piranha\Grid\Livewire\Concerns\Foundation;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\MessageBag;
 use Piranha\Grid\Models\Column;
+use Piranha\Grid\Support\GridToasts;
 
 use function array_keys;
 use function array_unique;
@@ -66,7 +67,7 @@ trait RendersFilterErrors
 
         $messages = array_unique($messages) |> array_values(...);
 
-        if ($messages === []) {
+        if ($messages === [] || GridToasts::hidesInlineErrors()) {
             return '';
         }
 

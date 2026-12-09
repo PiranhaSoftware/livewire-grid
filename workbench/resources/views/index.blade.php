@@ -28,7 +28,9 @@
             <p>
                 Previewing theme: <strong>{{ $theme }}</strong> (stacked over <em>semantic</em>). Change it with
                 <code>PIRANHA_THEME=name composer serve</code>. Append <code>?mode=dark</code> to set a
-                <code>data-theme</code>.
+                <code>data-theme</code>. Toasts for validation errors are
+                <strong>{{ config('piranha-grid.toast_errors') ? 'on' : 'off' }}</strong> (turn off with
+                <code>PIRANHA_TOASTS=false composer serve</code>; enter an over-long search to see one).
             </p>
             <nav class="flex flex-wrap gap-4 underline">
                 <a href="#filtering">Filtering</a>
@@ -98,6 +100,10 @@
     </main>
 
     @livewireScripts
+
+    @if (config('piranha-grid.toast_errors'))
+        <x-piranha-toast::toaster />
+    @endif
 
     @if ($theme === 'flux')
         @fluxScripts

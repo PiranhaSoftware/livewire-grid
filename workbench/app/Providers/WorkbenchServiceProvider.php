@@ -16,7 +16,12 @@ final class WorkbenchServiceProvider extends ServiceProvider
 
     public function register(): void
     {
+        $toastThemes = ['daisyui', 'tailwind', 'flux', 'bootstrap'];
+        $theme = getenv('PIRANHA_THEME') ?: 'daisyui';
+
         $this->app['config']->set([
+            'piranha-toast.theme' =>
+                'piranha-toast::theme.' . (in_array($theme, $toastThemes, strict: true) ? $theme : 'tailwind'),
             'cache.default' => 'array',
             'session.driver' => 'array',
             'queue.default' => 'sync',

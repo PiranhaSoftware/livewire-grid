@@ -96,6 +96,10 @@ export default defineVersionedConfig({
         ],
       },
       {
+        text: "Integrations",
+        items: [{ text: "PiranhaToast", link: "/integrations/piranha-toast" }],
+      },
+      {
         text: "Extending",
         items: [
           { text: "Concerns", link: "/extending/concerns" },

@@ -3,6 +3,7 @@ import DefaultTheme from "vitepress/theme";
 import VersionSwitcherBase from "@viteplus/versions/components/version-switcher.component.vue";
 import { installVersionFallback } from "@viteplus/versions/fallback";
 import HomeDemo from "./components/HomeDemo.vue";
+import IntegrationToast from "./components/IntegrationToast.vue";
 import "./style.css";
 
 const VersionSwitcher = defineComponent({
@@ -21,6 +22,7 @@ export default {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       "home-hero-image": () => h(HomeDemo),
+      "layout-bottom": () => h(IntegrationToast),
     }),
   enhanceApp({ app, router, siteData }) {
     app.component("VersionSwitcher", VersionSwitcher);
