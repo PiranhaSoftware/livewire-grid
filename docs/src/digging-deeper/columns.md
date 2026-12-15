@@ -235,12 +235,13 @@ The following methods are available on the grid for working with columns:
 
 The following methods are available on the column returned by `column()`:
 
-| Method                                  | Description                                                                                            |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `field(string $name)`                   | Sets the dataset field, defaults to the column name.                                                   |
-| `class(string\|array $classes)`         | Adds classes to the column's cells.                                                                    |
-| `view(string $view, array $data)`       | Overrides the column's view.                                                                           |
-| `transform(Closure $callback)`          | Transforms the value before rendering, `fn ($value, $row, $column) => mixed`.                          |
-| `renderEmpty()`                         | Renders the column even when the value is empty.                                                       |
-| `sortable(Closure\|string\|null $by)`   | Makes the column sortable, optionally by another column or with a closure.                             |
-| `filter(?string $label, ?string $type)` | Adds a filter to the column and returns the `Filter`. See [Filtering API](filtering.md#filtering-api). |
+| Method                                                  | Description                                                                                            |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `field(string $name)`                                   | Sets the dataset field, defaults to the column name.                                                   |
+| `class(string\|array $classes)`                         | Adds classes to the column's cells.                                                                    |
+| `view(string $view, array $data)`                       | Overrides the column's view.                                                                           |
+| `transform(Closure $callback)`                          | Transforms the value before rendering, `fn ($value, $row, $column) => mixed`.                          |
+| `renderEmpty()`                                         | Renders the column even when the value is empty.                                                       |
+| `sortable(Closure\|string\|null $by)`                   | Makes the column sortable, optionally by another column or with a closure.                             |
+| `sortKey(?Closure $key, bool $caseInsensitive = false)` | Makes the column sortable, using `fn ($row) => mixed` for collections.                                 |
+| `filter(?string $label, ?string $type)`                 | Adds a filter to the column and returns the `Filter`. See [Filtering API](filtering.md#filtering-api). |

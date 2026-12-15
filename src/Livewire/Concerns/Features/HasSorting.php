@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Piranha\Grid\Livewire\Concerns\Features;
 
+use BackedEnum;
 use Closure;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Query\Builder as QueryBuilder;
@@ -16,14 +18,23 @@ use Livewire\Attributes\Locked;
 use LogicException;
 use Piranha\Grid\Livewire\Component;
 use Piranha\Grid\Models\Column;
+use Stringable;
 
 use function array_filter;
-use function array_keys;
 use function array_map;
 use function compact;
 use function count;
+use function data_get;
 use function in_array;
+use function is_bool;
+use function is_float;
+use function is_int;
+use function is_scalar;
+use function is_string;
+use function mb_strtolower;
 use function sprintf;
+use function strcmp;
+use function usort;
 
 /**
  * Adds single and multi-column sorting to a component. Use getSorts() to
@@ -55,6 +66,65 @@ trait HasSorting
      * @internal
      */
     private bool $_multiSort = false;
+
+    /**
+     * Compares two sort values, narrowing their types so the comparison is
+     * predictable.
+     *
+     * @internal
+     */
+    private static function compareSortValues(mixed $a, mixed $b): int
+    {
+        if ($a instanceof BackedEnum) {
+            $a = $a->value;
+        }
+
+        if ($b instanceof BackedEnum) {
+            $b = $b->value;
+        }
+
+        if ($a === null || $b === null) {
+            return ($a === null ? 0 : 1) - ($b === null ? 0 : 1);
+        }
+
+        if ((is_int($a) || is_float($a)) && (is_int($b) || is_float($b))) {
+            return $a <=> $b;
+        }
+
+        if (is_string($a) && is_string($b)) {
+            return $a <=> $b;
+        }
+
+        if (is_bool($a) && is_bool($b)) {
+            return $a <=> $b;
+        }
+
+        if ($a instanceof DateTimeInterface && $b instanceof DateTimeInterface) {
+            return $a <=> $b;
+        }
+
+        if ((is_scalar($a) || $a instanceof Stringable) && (is_scalar($b) || $b instanceof Stringable)) {
+            return strcmp((string) $a, (string) $b);
+        }
+
+        return 0;
+    }
+
+    /**
+     * @internal
+     */
+    private static function normalizeSortValue(mixed $value, bool $caseInsensitive): mixed
+    {
+        if ($caseInsensitive && is_string($value)) {
+            return mb_strtolower($value);
+        }
+
+        if ($caseInsensitive && $value instanceof Stringable) {
+            return mb_strtolower((string) $value);
+        }
+
+        return $value;
+    }
 
     final public function bootHasSorting(): void
     {
@@ -145,14 +215,65 @@ trait HasSorting
      */
     final protected function applySortBy(Collection $collection): Collection
     {
-        return $collection->sortBy(
-            // @mago-expect analysis:less-specific-nested-argument-type false positive
-            array_map(
-                static fn (string $field, string $dir) => [$field, $dir],
-                array_keys($this->getSorts()),
-                $this->getSorts(),
-            ),
-        );
+        $sorts = $this->getSorts();
+
+        if (count($sorts) === 0) {
+            return $collection;
+        }
+
+        $columns = $this->getColumns();
+
+        /** @var list<array{Closure(mixed): mixed, bool}> $extractors */
+        $extractors = [];
+
+        /** @var list<bool> $descending */
+        $descending = [];
+
+        foreach ($sorts as $field => $dir) {
+            $column = $columns->first(static fn (Column $column): bool => $column->field === $field);
+
+            $extractors[] = [
+                $column->sortKey ?? static fn (mixed $row): mixed => data_get($row, $field),
+                $column->sortCaseInsensitive ?? false,
+            ];
+            $descending[] = $dir === 'desc';
+        }
+
+        /** @var list<array{key: array-key, row: mixed, values: list<mixed>}> $entries */
+        $entries = [];
+
+        // @mago-expect analysis:mixed-assignment
+        foreach ($collection->all() as $key => $row) {
+            $entries[] = [
+                'key' => $key,
+                'row' => $row,
+                'values' => array_map(
+                    static fn (array $extractor): mixed => self::normalizeSortValue($extractor[0]($row), $extractor[1]),
+                    $extractors,
+                ),
+            ];
+        }
+
+        usort($entries, static function (array $a, array $b) use ($descending): int {
+            // @mago-expect analysis:mixed-assignment
+            foreach ($a['values'] as $i => $value) {
+                $result = self::compareSortValues($value, $b['values'][$i] ?? null);
+
+                if ($result !== 0) {
+                    return $descending[$i] ?? false ? -$result : $result;
+                }
+            }
+
+            return 0;
+        });
+
+        $items = [];
+
+        foreach ($entries as $entry) {
+            $items[$entry['key']] = $entry['row'];
+        }
+
+        return new Collection($items);
     }
 
     final protected function defaultSort(string $column, bool $desc = false): self

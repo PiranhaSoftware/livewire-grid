@@ -74,6 +74,35 @@ describe('fluent api', function () {
         expect(new Column('name', 'Name')->sortable()->sortable)->toBeTrue();
     });
 
+    it('has no sort key by default', function () {
+        $column = new Column('name', 'Name');
+
+        expect($column->sortKey)->toBeNull()->and($column->sortCaseInsensitive)->toBeFalse();
+    });
+
+    it('stores a sort key and makes the column sortable', function () {
+        $key = fn ($row) => $row['name'];
+        $column = new Column('name', 'Name')->sortKey($key);
+
+        expect($column->sortKey)
+            ->toBe($key)
+            ->and($column->sortable)
+            ->toBeTrue()
+            ->and($column->sortCaseInsensitive)
+            ->toBeFalse();
+    });
+
+    it('can sort case-insensitively without a key', function () {
+        $column = new Column('name', 'Name')->sortKey(caseInsensitive: true);
+
+        expect($column->sortKey)
+            ->toBeNull()
+            ->and($column->sortCaseInsensitive)
+            ->toBeTrue()
+            ->and($column->sortable)
+            ->toBeTrue();
+    });
+
     it('can render empty values', function () {
         expect(new Column('name', 'Name')->renderEmpty()->renderEmpty)->toBeTrue();
     });

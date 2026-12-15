@@ -42,6 +42,15 @@ final class Column
      */
     public Closure|string|null $sortBy = null;
 
+    /**
+     * Key extractor used when sorting in-memory collections.
+     *
+     * @var (Closure(mixed): mixed)|null
+     */
+    public ?Closure $sortKey = null;
+
+    public bool $sortCaseInsensitive = false;
+
     public bool $renderEmpty = false;
 
     /**
@@ -93,6 +102,20 @@ final class Column
     {
         $this->sortable = true;
         $this->sortBy = $by;
+
+        return $this;
+    }
+
+    /**
+     * Sets the key used when sorting in-memory collections.
+     *
+     * @param (Closure(mixed): mixed)|null $key receives the row, returns the value to compare
+     */
+    public function sortKey(?Closure $key = null, bool $caseInsensitive = false): self
+    {
+        $this->sortable = true;
+        $this->sortKey = $key;
+        $this->sortCaseInsensitive = $caseInsensitive;
 
         return $this;
     }

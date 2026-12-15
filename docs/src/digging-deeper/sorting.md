@@ -131,7 +131,37 @@ $this->column('team', 'Team')->sortable(
 );
 ```
 
-These overrides are not supported for collections, only Eloquent queries.
+These overrides are not supported for collections, only Eloquent queries. For
+collections, use [`sortKey()`](#sorting-collections) instead.
+
+## Sorting Collections
+
+By default, `applySortBy()` sorts by each column's `field`. Use `sortKey()` to
+sort by a computed value instead. The closure receives the row:
+
+```php
+$this->column('name', 'Name')->sortKey(
+    fn ($row) => "{$row->last_name} {$row->first_name}",
+);
+```
+
+Pass `caseInsensitive: true` to ignore case, with or without a closure:
+
+```php
+$this->column('email', 'Email')->sortKey(caseInsensitive: true);
+```
+
+`sortKey()` makes the column sortable. It is ignored by `applyOrderBy()`.
+
+Values are compared as follows:
+
+- `null` sorts first (last when descending).
+- Numbers, strings, booleans, and dates of the same kind are compared naturally.
+  Numeric strings compare numerically.
+- Backed enums are compared by their value.
+- Other mixed scalars and `Stringable` objects are compared as strings, so `10`
+  sorts before `'9'`.
+- Anything else is treated as equal. Ties keep their original order.
 
 ## Sorting API
 
